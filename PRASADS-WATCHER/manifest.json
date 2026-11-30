@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Prasads · BMS Show Watcher",
+  "version": "0.2.0",
+  "description": "Watches one BookMyShow cinema page in your own browser and pushes alerts to your phone via ntfy.",
+  "permissions": [
+    "alarms",
+    "storage",
+    "scripting",
+    "notifications"
+  ],
+  "host_permissions": [
+    "https://in.bookmyshow.com/*",
+    "https://ntfy.sh/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Check PRASADS showtimes"
+  },
+  "icons": {
+    "128": "icon.png"
+  }
+}
