@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "BMS Show Watcher",
+  "version": "1.0.0",
+  "description": "Watches BookMyShow cinema pages in your own Chrome and sends alerts to ntfy queues you can share or end at any time.",
+  "permissions": ["alarms", "storage", "scripting", "notifications"],
+  "host_permissions": ["https://in.bookmyshow.com/*", "https://ntfy.sh/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "BMS Show Watcher", "default_popup": "popup.html" },
+  "options_ui": { "page": "options.html", "open_in_tab": true },
+  "icons": { "128": "icon.png" }
+}

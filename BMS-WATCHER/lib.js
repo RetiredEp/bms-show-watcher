@@ -112,3 +112,5 @@ const BMS = (() => {
   }
   return {dateOf, shortDay, matches, signature, reconcile, movieMessages};
 })();
+
+if (typeof module !== "undefined") module.exports = BMS;

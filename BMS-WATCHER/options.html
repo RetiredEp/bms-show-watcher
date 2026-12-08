@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BMS Show Watcher · Settings</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body>
+<main>
+  <header class="top">
+    <div>
+      <h1>BMS Show Watcher</h1>
+      <p class="sub" id="saved" role="status">Changes save automatically.</p>
+    </div>
+    <div class="row">
+      <button id="export" type="button" title="Download your trackers and queues, including the private topic names">Export</button>
+      <label class="btn" title="Replaces everything on this page">Import<input id="import" type="file" accept="application/json,.json" hidden></label>
+    </div>
+  </header>
+
+  <section>
+    <h2>Queues</h2>
+    <p class="hint">A queue is one ntfy topic. Each queue chooses what it sends, which trackers it covers and when it ends, so you can share one with friends and keep a private maintenance queue for yourself.
+      Anyone who knows a topic name can read it, so treat topic names like passwords.</p>
+    <div id="queues"></div>
+    <div class="row">
+      <button id="add-shared" type="button">+ Shareable queue (new shows only)</button>
+      <button id="add-maint" type="button">+ Maintenance queue (changes and health)</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Trackers</h2>
+    <p class="hint">One tracker is one cinema on one date. Paste the link from BookMyShow's cinema page with the date selected.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>On</th><th>Label</th><th>Date</th><th>Only shows matching</th><th>Every (min)</th><th>Status</th><th></th></tr></thead>
+      <tbody id="trackers"></tbody>
+    </table></div>
+    <p class="row" style="margin-top:8px"><button id="prune" type="button">Remove trackers whose date has passed</button></p>
+
+    <form id="add-form" class="card" autocomplete="off">
+      <div class="row">
+        <label class="field grow">BookMyShow cinema link<input id="f-url" type="url" required placeholder="https://in.bookmyshow.com/cinemas/hyderabad/prasads-multiplex-hyderabad/buytickets/PRHN/20261220"></label>
+      </div>
+      <div class="row">
+        <label class="field">Label (optional)<input id="f-name" type="text" maxlength="30" placeholder="PRASADS"></label>
+        <label class="field">Days to watch<input id="f-days" type="number" min="1" max="7" value="1" style="width:90px"></label>
+      </div>
+      <fieldset><legend>Send its alerts to</legend><div id="add-queues" class="chips"></div></fieldset>
+      <div class="row"><button class="primary" type="submit">Add tracker</button><p class="err" id="f-err" role="alert"></p></div>
+    </form>
+  </section>
+
+  <section>
+    <h2>General</h2>
+    <div class="card">
+      <label class="field inline">Check each tracker every <input id="g-interval" type="number" min="2" max="60" style="width:80px"> minutes (default; a tracker can override it)</label>
+      <label class="field inline">Send a "still watching" summary every <input id="g-beat" type="number" min="0" max="168" style="width:80px"> hours (0 turns it off)</label>
+      <label class="check"><input id="g-desktop" type="checkbox"> Show a pop-up on this computer for new shows and errors</label>
+      <p class="hint" style="margin:0">Chrome has to be running and the computer awake for checks to happen. Checking more often than every 3–5 minutes makes BookMyShow more likely to show a verification page.</p>
+    </div>
+  </section>
+
+  <p class="note"><b>Alerts opening the BookMyShow app on today's date?</b> Android hands bookmyshow.com links to the app, which ignores the date in the link.
+    To open the cinema page in your browser instead: Settings → Apps → BookMyShow → Open by default, and turn off "Open supported links" (wording varies by phone).
+    Each alert also names the date.</p>
+</main>
+<script src="lib.js"></script>
+<script src="routing.js"></script>
+<script src="options.js"></script>
+</body>
+</html>

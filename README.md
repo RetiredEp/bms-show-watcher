@@ -1,14 +1,17 @@
-﻿# BookMyShow Show Watcher
+# BMS Show Watcher
 
-Two standalone Chrome extensions watch the Allu and Prasads cinema listings in Hyderabad. Each checks its configured date every ten minutes and sends mobile-friendly movie updates through ntfy.
+One Chrome extension that watches BookMyShow cinema listings in your own browser and sends alerts to your phone through ntfy. It replaces the two earlier separate extensions (Allu and Prasads, version 0.2.0).
 
-## Setup
+- **Trackers** are a cinema plus a date. You add them on the settings page, so there are no files to edit and no reloading.
+- **Queues** are ntfy topics with their own rules: what they send, which trackers they cover, an optional keyword filter and an optional end time. Share a queue with friends and end it whenever you like.
 
-1. Choose the ALLU-WATCHER or PRASADS-WATCHER folder. Copy config.example.js to config.js inside that folder.
-2. Set the target cinema date and enter a long random ntfy topic. Subscribe to that topic on ntfy.sh from your phone. Use a separate topic for each cinema.
-3. Open chrome://extensions, enable Developer mode and choose Load unpacked. Select the cinema folder. Repeat for the second cinema if desired.
-4. Click the toolbar icon to check immediately. Keep Chrome running and the computer awake for scheduled checks.
+## Install
 
-The first verified check sends a schedule per matching movie. Later checks report additions, confirmed removals and availability changes. Each extension compares the booking controls with embedded venue data when available, confirms removals across checks, and retries pending phone notifications after delivery failures. Closing a watcher tab skips that check.
+1. Open `chrome://extensions` and turn on Developer mode.
+2. Choose **Load unpacked** and select the `BMS-WATCHER` folder. Keep the folder where it is, because Chrome reads the extension from it.
+3. Click the extension icon, then **Settings**. Add a tracker by pasting the BookMyShow cinema link with the date selected, then add a queue and subscribe to its topic in the ntfy app.
+4. Press **Send test** on each queue to confirm alerts arrive.
 
-See each folder's README.txt for settings and diagnostics. Personal config.js files are ignored by Git.
+If you ran the old 0.2.0 extensions, remove or switch them off first so nothing is checked twice. Settings can be exported and imported from the settings page. The exported `bms-watcher-settings.json` contains your private topic names, so treat it like a password file. It is git-ignored.
+
+Chrome has to be running and the computer awake for scheduled checks. See `BMS-WATCHER/README.txt` for alert types, sharing and ending queues, limits and diagnostics.
